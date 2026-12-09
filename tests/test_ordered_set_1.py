@@ -561,3 +561,15 @@ def test_stability(set_t, override=False):
 def test_equality_in_stable_set():
     oset = StableSet([1, 3, 2])
     assert oset == [1, 3, 2]
+
+
+@pytest.mark.parametrize("set_t", stable_and_orderly_sets_except_sorted_set)
+@pytest.mark.parametrize("wrap", [list, iter])
+def test_symmetric_difference_with_duplicates_and_iterators(set_t, wrap):
+    result = set_t([1, 2])
+    result.symmetric_difference_update(wrap([3, 3, 2]))
+    assert list(result) == [1, 3]
+    assert len(result) == 2
+    assert result.index(3) == 1
+
+    assert list(set_t([1, 2]).symmetric_difference(wrap([3, 3, 2]))) == [1, 3]

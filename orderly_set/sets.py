@@ -546,6 +546,7 @@ class StableSet(MutableSet[T], Sequence[T]):
             if isinstance(other, StableSet)
             else StableSet
         )
+        other = dict.fromkeys(other)  # may be a one-shot iterator or hold duplicates
         diff1 = cls(self).difference(other)
         diff2 = cls(other).difference(self)
         return diff1.union(diff2)
@@ -611,6 +612,7 @@ class StableSet(MutableSet[T], Sequence[T]):
         """
         if self._is_mutable is False:
             raise ValueError("This object is not mutable.")
+        other = dict.fromkeys(other)  # may be a one-shot iterator or hold duplicates
         items_to_add = [item for item in other if item not in self]
         items_to_remove = set(other)
         self._map = dict.fromkeys(
@@ -1049,6 +1051,7 @@ class OrderedSet(StableSet[T]):
         if self._is_mutable is False:
             raise ValueError("This object is not mutable.")
 
+        other = dict.fromkeys(other)  # may be a one-shot iterator or hold duplicates
         items_to_add = [item for item in other if item not in self]
         items_to_remove = set(other)
         self._update_items(
