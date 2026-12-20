@@ -364,10 +364,9 @@ class StableSet(MutableSet[T], Sequence[T]):
     # concrete implementation
     def index(self, value: Hashable) -> int:
         """
-        Get the index of a given entry, raising an IndexError if it's not present
+        Return the index of a single entry, or raise KeyError if it is absent.
 
-        `key` can be an iterable of entries that is not a string, in which case
-        this returns a list of indices.
+        Use `indexes()` to look up several entries at once.
 
         Example:
             >>> oset = StableSet([1, 2, 3])
