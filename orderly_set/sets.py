@@ -344,8 +344,9 @@ class StableSet(MutableSet[T], Sequence[T]):
 
     def update(self, sequence: SetLike[T]) -> int:
         """
-        Update the set with the given iterable sequence, then return the index
-        of the last element inserted.
+        Append any new elements from the sequence in iteration order, then
+        return the index of the final element in the set. If no elements are
+        added, this is still ``len(self) - 1`` (``-1`` for an empty set).
 
         Example:
             >>> oset = StableSet([1, 2, 3])
@@ -353,6 +354,10 @@ class StableSet(MutableSet[T], Sequence[T]):
             4
             >>> print(oset)
             StableSet([1, 2, 3, 5, 4])
+            >>> oset.update([1, 3])
+            4
+            >>> StableSet().update([])
+            -1
         """
         if self._is_mutable is False:
             raise ValueError("This object is not mutable.")
