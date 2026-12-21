@@ -392,6 +392,7 @@ class StableSet(MutableSet[T], Sequence[T]):
     def pop(self, index: int = -1) -> T:
         """
         Remove and return item at index (default last).
+        Negative indices count from the end.
 
         Raises KeyError if the set is empty.
         Raises IndexError if index is out of range.
@@ -400,6 +401,12 @@ class StableSet(MutableSet[T], Sequence[T]):
             >>> oset = StableSet([1, 2, 3])
             >>> oset.pop()
             3
+            >>> StableSet([1, 2, 3]).pop(-2)
+            2
+            >>> StableSet([1, 2, 3]).pop(-4)
+            Traceback (most recent call last):
+            ...
+            IndexError: pop index out of range
         """
         if self._is_mutable is False:
             raise ValueError("This object is not mutable.")
@@ -409,7 +416,11 @@ class StableSet(MutableSet[T], Sequence[T]):
         if index == -1:
             elem, _ = self._map.popitem()
             return elem
-        elif index == 0:
+        if index < 0:
+            index += len(self._map)
+        if not 0 <= index < len(self._map):
+            raise IndexError("pop index out of range")
+        if index == 0:
             elem = next(iter(self._map.keys()))
         else:
             elem = next(itertools.islice(self._map.keys(), index, index + 1))
