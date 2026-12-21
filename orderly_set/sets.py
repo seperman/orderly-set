@@ -333,10 +333,22 @@ class StableSet(MutableSet[T], Sequence[T]):
             0
             >>> print(oset)
             StableSet([3])
+            >>> oset.add(5)
+            1
+            >>> oset.add(3)
+            0
+            >>> list(oset)
+            [3, 5]
         """
         if self._is_mutable is False:
             raise ValueError("This object is not mutable.")
 
+        if key in self._map:
+            return next(
+                index
+                for index, item in enumerate(self._map)
+                if item is key or item == key
+            )
         self._map[key] = None
         return len(self._map) - 1
 
